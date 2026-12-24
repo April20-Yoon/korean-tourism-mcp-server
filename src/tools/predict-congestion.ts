@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { TourismApiClient } from '../api/client.js';
-import { SERVICES } from '../api/services.js';
+import { SERVICES, AREA_CODE_DESC, SIGUNGU_CODE_DESC } from '../api/services.js';
 import { toParams, toolResult, toolError } from '../types/api.js';
 
 export function registerPredictCongestion(server: McpServer, client: TourismApiClient) {
@@ -11,8 +11,8 @@ export function registerPredictCongestion(server: McpServer, client: TourismApiC
     '가장 붐비는 시기=100 기준 상대값(0~100). 평일/공휴일/휴가시즌 반영. ' +
     '예: "이번 주말 경복궁 붐빌까?", "다음 주 제주도 혼잡도"',
     {
-      areaCode: z.string().describe('지역코드'),
-      signguCode: z.string().optional().describe('시군구코드'),
+      areaCode: z.string().describe(AREA_CODE_DESC),
+      signguCode: z.string().describe(SIGUNGU_CODE_DESC),
       numOfRows: z.number().optional().default(30),
       pageNo: z.number().optional().default(1),
     },

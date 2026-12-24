@@ -1,0 +1,28 @@
+import { z } from 'zod';
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { TourismApiClient } from '../api/client.js';
+import { AREA_CODE_DESC } from '../api/services.js';
+import { toParams, toolResult, toolError } from '../types/api.js';
+
+export function registerGetRegionCodes(server: McpServer, client: TourismApiClient) {
+  server.tool(
+    'get_region_codes',
+    '다른 도구에 넣을 시군구코드를 이름으로 찾기 위한 목록입니다. 시도코드를 주면 그 시도의 시군구 이름과 5자리 코드를 돌려줍니다.',
+    { areaCode: z.string().describe(AREA_CODE_DESC) },
+    async (params) => {
+      try {
+        if (params.areaCode.startsWith('36')) return toolResult({ items: [{ name: '세종특별자치시', code: '36110' }] });
+        const result = await client.request('KorService2', 'ldongCode2', toParams({
+          lDongRegnCd: params.areaCode, numOfRows: 100, pageNo: 1,
+        }));
+        const items = (result.items as Array<{ code: string; name: string }>).map((r) => ({
+          name: r.name,
+          code: `${params.areaCode}${r.code}`,
+        }));
+        return toolResult({ items });
+      } catch (e) {
+        return toolError((e as Error).message);
+      }
+    },
+  );
+}

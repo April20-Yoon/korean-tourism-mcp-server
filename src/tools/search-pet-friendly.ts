@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { TourismApiClient } from '../api/client.js';
-import { SERVICES } from '../api/services.js';
+import { SERVICES, AREA_CODE_DESC, SIGUNGU_CODE_DESC, regionParams } from '../api/services.js';
 import { toParams, toolResult, toolError } from '../types/api.js';
 
 export function registerSearchPetFriendly(server: McpServer, client: TourismApiClient) {
@@ -15,8 +15,8 @@ export function registerSearchPetFriendly(server: McpServer, client: TourismApiC
         '검색 방식 (area/location/keyword: 검색, pet_detail: 반려동물 동반 상세정보)',
       ),
       keyword: z.string().optional().describe('검색 키워드'),
-      areaCode: z.string().optional().describe('지역코드'),
-      sigunguCode: z.string().optional().describe('시군구코드'),
+      areaCode: z.string().optional().describe(AREA_CODE_DESC),
+      sigunguCode: z.string().optional().describe(SIGUNGU_CODE_DESC),
       mapX: z.number().optional().describe('GPS 경도'),
       mapY: z.number().optional().describe('GPS 위도'),
       radius: z.number().optional().default(5000).describe('검색 반경 (미터)'),
@@ -36,8 +36,8 @@ export function registerSearchPetFriendly(server: McpServer, client: TourismApiC
         const result = await client.request(SERVICES.PET, endpointMap[params.searchType], toParams({
           numOfRows: params.numOfRows,
           pageNo: params.pageNo,
-          contentTypeId: params.contentTypeId,
-          ...(params.searchType === 'area' ? { areaCode: params.areaCode, sigunguCode: params.sigunguCode } : {}),
+          contentTypeId: params.searchType === 'pet_detail' ? undefined : params.contentTypeId,
+          ...(params.searchType === 'area' ? regionParams(params.areaCode, params.sigunguCode) : {}),
           ...(params.searchType === 'location' ? { mapX: params.mapX, mapY: params.mapY, radius: params.radius } : {}),
           ...(params.searchType === 'keyword' ? { keyword: params.keyword } : {}),
           ...(params.searchType === 'pet_detail' ? { contentId: params.contentId } : {}),

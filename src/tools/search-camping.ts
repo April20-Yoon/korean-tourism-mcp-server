@@ -14,7 +14,7 @@ export function registerSearchCamping(server: McpServer, client: TourismApiClien
       searchType: z.enum(['list', 'location', 'keyword', 'image']).describe(
         '검색 방식 (list: 전체목록, location: GPS 주변, keyword: 키워드, image: 특정 캠핑장 이미지)',
       ),
-      keyword: z.string().optional().describe('검색 키워드'),
+      keyword: z.string().optional().describe('캠핑장 이름에 들어가는 말. 지역으로 찾을 때는 location 방식을 쓸 것'),
       mapX: z.number().optional().describe('GPS 경도'),
       mapY: z.number().optional().describe('GPS 위도'),
       radius: z.number().optional().default(5000).describe('검색 반경 (미터)'),

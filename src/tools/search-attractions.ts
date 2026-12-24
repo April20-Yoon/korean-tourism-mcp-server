@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { TourismApiClient } from '../api/client.js';
-import { LANG_SERVICES } from '../api/services.js';
+import { LANG_SERVICES, AREA_CODE_DESC, SIGUNGU_CODE_DESC, regionParams } from '../api/services.js';
 import { toParams, toolResult, toolError } from '../types/api.js';
 
 export function registerSearchAttractions(server: McpServer, client: TourismApiClient) {
@@ -15,11 +15,8 @@ export function registerSearchAttractions(server: McpServer, client: TourismApiC
         '검색 방식 (area: 지역코드로 검색, location: GPS좌표로 주변 검색, keyword: 키워드 검색)',
       ),
       keyword: z.string().optional().describe('검색 키워드 (keyword 방식에서 필수)'),
-      areaCode: z.string().optional().describe(
-        '지역코드 (1:서울, 2:인천, 3:대전, 4:대구, 5:광주, 6:부산, 7:울산, 8:세종, ' +
-        '31:경기, 32:강원, 33:충북, 34:충남, 35:경북, 36:경남, 37:전북, 38:전남, 39:제주)',
-      ),
-      sigunguCode: z.string().optional().describe('시군구코드 (areaCode 필수)'),
+      areaCode: z.string().optional().describe(AREA_CODE_DESC),
+      sigunguCode: z.string().optional().describe(SIGUNGU_CODE_DESC),
       mapX: z.number().optional().describe('GPS 경도 (WGS84, location 방식에서 필수)'),
       mapY: z.number().optional().describe('GPS 위도 (WGS84, location 방식에서 필수)'),
       radius: z.number().optional().default(5000).describe('검색 반경 (미터, 최대 20000, 기본 5000)'),
@@ -52,8 +49,7 @@ export function registerSearchAttractions(server: McpServer, client: TourismApiC
         };
 
         if (params.searchType === 'area') {
-          apiParams.areaCode = params.areaCode;
-          apiParams.sigunguCode = params.sigunguCode;
+          Object.assign(apiParams, regionParams(params.areaCode, params.sigunguCode));
         } else if (params.searchType === 'location') {
           apiParams.mapX = params.mapX;
           apiParams.mapY = params.mapY;

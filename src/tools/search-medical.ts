@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { TourismApiClient } from '../api/client.js';
-import { SERVICES } from '../api/services.js';
+import { SERVICES, AREA_CODE_DESC, regionParams } from '../api/services.js';
 import { toParams, toolResult, toolError } from '../types/api.js';
 
 export function registerSearchMedical(server: McpServer, client: TourismApiClient) {
@@ -14,7 +14,7 @@ export function registerSearchMedical(server: McpServer, client: TourismApiClien
         '검색 방식 (area/location/keyword: 검색, medical_detail: 특정 시설 의료정보 조회)',
       ),
       keyword: z.string().optional().describe('검색 키워드'),
-      areaCode: z.string().optional().describe('법정동 시도코드'),
+      areaCode: z.string().optional().describe(AREA_CODE_DESC),
       mapX: z.number().optional().describe('GPS 경도'),
       mapY: z.number().optional().describe('GPS 위도'),
       radius: z.number().optional().default(5000).describe('검색 반경 (미터)'),
@@ -38,7 +38,7 @@ export function registerSearchMedical(server: McpServer, client: TourismApiClien
         if (params.searchType === 'medical_detail') {
           apiParams.contentId = params.contentId;
         } else if (params.searchType === 'area') {
-          apiParams.lDongRegnCd = params.areaCode;
+          Object.assign(apiParams, regionParams(params.areaCode));
         } else if (params.searchType === 'location') {
           apiParams.mapX = params.mapX;
           apiParams.mapY = params.mapY;

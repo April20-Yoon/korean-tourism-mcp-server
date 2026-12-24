@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { TourismApiClient } from '../api/client.js';
-import { SERVICES } from '../api/services.js';
+import { SERVICES, AREA_CODE_DESC, SIGUNGU_CODE_DESC } from '../api/services.js';
 import { toParams, toolResult, toolError } from '../types/api.js';
 
 export function registerGetAnalytics(server: McpServer, client: TourismApiClient) {
@@ -21,8 +21,8 @@ export function registerGetAnalytics(server: McpServer, client: TourismApiClient
         'intensity → stay(체류강도) / expenditure(소비강도) | ' +
         'diversity → tourist(관광객다양성) / expenditure(소비다양성) / international(국제적다양성)',
       ),
-      areaCode: z.string().describe('지역코드 (1:서울, 6:부산, 39:제주 등)'),
-      signguCode: z.string().optional().describe('시군구코드'),
+      areaCode: z.string().describe(AREA_CODE_DESC),
+      signguCode: z.string().optional().describe(SIGUNGU_CODE_DESC),
       baseYm: z.string().describe('조회 기준 연월 (형식: YYYYMM, 예: 202601)'),
       indicator: z.string().optional().describe(
         '세부 지표 코드. 생략 시 전체 조회. 예시: ' +

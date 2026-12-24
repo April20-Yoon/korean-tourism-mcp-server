@@ -23,17 +23,16 @@ export function registerGetDetail(server: McpServer, client: TourismApiClient) {
     async (params) => {
       try {
         const service = LANG_SERVICES[params.language ?? 'KOR'] ?? 'KorService1';
-        const baseParams = toParams({
-          contentId: params.contentId,
-          contentTypeId: params.contentTypeId,
-        });
+        // 기본정보와 이미지는 contentTypeId를 함께 보내면 거절한다.
+        const idOnly = toParams({ contentId: params.contentId });
+        const withType = toParams({ contentId: params.contentId, contentTypeId: params.contentTypeId });
 
         if (params.infoType === 'all') {
           const result = await client.requestMultiple([
-            { servicePath: service, endpoint: 'detailCommon2', params: baseParams },
-            { servicePath: service, endpoint: 'detailIntro2', params: baseParams },
-            { servicePath: service, endpoint: 'detailInfo2', params: baseParams },
-            { servicePath: service, endpoint: 'detailImage2', params: baseParams },
+            { servicePath: service, endpoint: 'detailCommon2', params: idOnly },
+            { servicePath: service, endpoint: 'detailIntro2', params: withType },
+            { servicePath: service, endpoint: 'detailInfo2', params: withType },
+            { servicePath: service, endpoint: 'detailImage2', params: idOnly },
           ]);
           return toolResult(result);
         }
@@ -44,7 +43,11 @@ export function registerGetDetail(server: McpServer, client: TourismApiClient) {
           info: 'detailInfo2',
           image: 'detailImage2',
         };
-        const result = await client.request(service, endpointMap[params.infoType!], baseParams);
+        const result = await client.request(
+          service,
+          endpointMap[params.infoType!],
+          params.infoType === 'intro' || params.infoType === 'info' ? withType : idOnly,
+        );
         return toolResult(result);
       } catch (e) {
         return toolError((e as Error).message);
