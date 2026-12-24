@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국관광공사 관광정보 설치 안내</title>
+<style>
+  body { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; line-height: 1.7; color: #222; background: #fff; max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; word-break: keep-all; }
+  h1 { font-size: 26px; line-height: 1.35; margin-bottom: 8px; }
+  h2 { font-size: 20px; margin-top: 44px; padding-top: 20px; border-top: 1px solid #ddd; }
+  h3 { font-size: 16px; margin: 24px 0 6px; }
+  li { margin: 6px 0; }
+  a { color: #0b5cad; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { background: #f4f4f2; }
+  .note { background: #f4f4f2; padding: 12px 16px; border-radius: 6px; }
+  @media print { body { padding: 0; } h2 { break-after: avoid; } tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<h1>Claude에서 한국관광공사 관광정보 쓰기</h1>
+<p>설치하면 Claude에게 “완도군 11월 방문자수 알려줘”처럼 물어보고 한국관광공사 자료로 답을 받을 수 있습니다. 순서는 세 단계입니다.</p>
+<ol>
+  <li>공공데이터포털에서 내 인증키 받기 (무료)</li>
+  <li>설치 파일을 열고 인증키 붙여넣기</li>
+  <li>Claude에게 물어보기</li>
+</ol>
+<p>PC에 <a href="https://claude.ai/download">Claude 데스크톱 앱</a>이 있어야 합니다. 다른 프로그램은 필요 없습니다.</p>
+
+<h2>1단계. 인증키 받기</h2>
+<ol>
+  <li><a href="https://www.data.go.kr">공공데이터포털(data.go.kr)</a>에 회원가입하고 로그인합니다.</li>
+  <li><a href="https://www.data.go.kr/data/15101578/openapi.do">국문 관광정보 서비스</a>를 열고 <b>활용신청</b>을 누릅니다.</li>
+  <li>활용목적을 적고(예: 사내 관광자료 조회) 동의 항목에 체크한 뒤 신청합니다. 개발계정은 자동으로 승인됩니다.</li>
+  <li><b>마이페이지</b>의 활용신청 현황에서 방금 신청한 항목을 열고 <b>일반 인증키</b>를 복사합니다. Encoding과 Decoding 두 가지가 보이면 어느 쪽을 써도 됩니다.</li>
+</ol>
+<p class="note">인증키는 비밀번호처럼 다뤄 주세요. 채팅, 메일, 공용 문서에 붙여넣지 말고 각자 자기 키를 씁니다. 조회 횟수가 키마다, API마다 하루 1,000건이라 한 키를 나눠 쓰면 금방 막힐 수 있습니다.</p>
+
+<h3>쓸 기능도 함께 신청하기</h3>
+<p>인증키는 하나지만 <b>기능마다 활용신청을 따로</b> 해야 합니다. 아래에서 필요한 것만 열어 같은 방법으로 신청하세요. 나중에 추가해도 되고, 추가해도 다시 설치할 필요는 없습니다.</p>
+<table>
+  <tr><th>하고 싶은 일</th><th>신청할 API</th></tr>
+  <tr><td>관광지, 음식점, 축제, 숙박 검색 <b>(필수)</b></td><td><a href="https://www.data.go.kr/data/15101578/openapi.do">국문 관광정보 서비스</a></td></tr>
+  <tr><td>지역별 방문자수</td><td><a href="https://www.data.go.kr/data/15101972/openapi.do">빅데이터_지역별 방문자수</a></td></tr>
+  <tr><td>관광사진</td><td><a href="https://www.data.go.kr/data/15101914/openapi.do">관광사진 정보</a></td></tr>
+  <tr><td>사진 공모전 수상작</td><td><a href="https://www.data.go.kr/data/15145706/openapi.do">관광공모전(사진) 수상작 정보</a></td></tr>
+  <tr><td>함께 많이 가는 관광지</td><td><a href="https://www.data.go.kr/data/15128560/openapi.do">관광지별 연관 관광지 정보</a></td></tr>
+  <tr><td>시군구별 중심 관광지 순위</td><td><a href="https://www.data.go.kr/data/15128559/openapi.do">기초지자체 중심 관광지 정보</a></td></tr>
+  <tr><td>앞으로 30일 혼잡도</td><td><a href="https://www.data.go.kr/data/15128555/openapi.do">관광지 집중률 방문자 추이 예측 정보</a></td></tr>
+  <tr><td>캠핑장</td><td><a href="https://www.data.go.kr/data/15101933/openapi.do">고캠핑 정보 조회서비스</a></td></tr>
+  <tr><td>반려동물 동반 여행지</td><td><a href="https://www.data.go.kr/data/15135102/openapi.do">반려동물_동반여행_서비스</a></td></tr>
+  <tr><td>무장애 여행지</td><td><a href="https://www.data.go.kr/data/15101897/openapi.do">무장애 여행 정보</a></td></tr>
+  <tr><td>걷기, 자전거 코스</td><td><a href="https://www.data.go.kr/data/15101974/openapi.do">두루누비 정보 서비스</a></td></tr>
+  <tr><td>관광지 음성 해설</td><td><a href="https://www.data.go.kr/data/15101971/openapi.do">관광지 오디오 가이드정보</a></td></tr>
+  <tr><td>웰니스 관광지</td><td><a href="https://www.data.go.kr/data/15144030/openapi.do">웰니스관광정보</a></td></tr>
+  <tr><td>의료관광 시설</td><td><a href="https://www.data.go.kr/data/15143913/openapi.do">의료관광정보</a></td></tr>
+  <tr><td>관광 분야 채용공고</td><td><a href="https://www.data.go.kr/data/15125070/openapi.do">관광인_채용정보_서비스</a></td></tr>
+  <tr><td>외국어 관광정보</td><td>
+    <a href="https://www.data.go.kr/data/15101753/openapi.do">영문</a>,
+    <a href="https://www.data.go.kr/data/15101760/openapi.do">일문</a>,
+    <a href="https://www.data.go.kr/data/15101764/openapi.do">중문 간체</a>,
+    <a href="https://www.data.go.kr/data/15101769/openapi.do">중문 번체</a>,
+    <a href="https://www.data.go.kr/data/15101805/openapi.do">독어</a>,
+    <a href="https://www.data.go.kr/data/15101808/openapi.do">불어</a>,
+    <a href="https://www.data.go.kr/data/15101811/openapi.do">서어</a>,
+    <a href="https://www.data.go.kr/data/15101831/openapi.do">노어</a></td></tr>
+  <tr><td>관광 수요 분석</td><td>
+    <a href="https://www.data.go.kr/data/15152138/openapi.do">지역별 관광 자원 수요</a>,
+    <a href="https://www.data.go.kr/data/15151868/openapi.do">지역별 관광 수요 강도</a>,
+    <a href="https://www.data.go.kr/data/15151365/openapi.do">지역별 관광 다양성</a><br>
+    2026년 12월 시험에서는 신청이 되어 있어도 자료가 나오지 않았습니다. 급하지 않으면 건너뛰세요.</td></tr>
+</table>
+
+<h2>2단계. 설치하기</h2>
+<p>파일을 두 번 눌러서 여는 것이 아니라 <b>Claude 앱 안에서</b> 파일을 골라 설치합니다. 메뉴 이름은 앱 버전과 언어에 따라 조금 다를 수 있어 영어 이름을 함께 적었습니다.</p>
+<ol>
+  <li>받은 압축 파일을 마우스 오른쪽 버튼으로 눌러 <b>압축 풀기</b>를 합니다.</li>
+  <li>Claude 앱에서 <b>설정(Settings)</b>을 열고 <b>데스크톱 앱(Desktop app)</b>을 누른 뒤, <b>확장 프로그램(Extensions)</b> 옆의 <b>관리(Manage)</b>를 누릅니다. 이전 버전에서는 설정 안에 확장 프로그램 메뉴가 바로 있습니다.</li>
+  <li><b>고급 설정(Advanced settings)</b>을 누르고 <b>확장 프로그램 설치(Install Extension…)</b>를 누릅니다.</li>
+  <li>압축을 푼 폴더에서 <b>korean-tourism.mcpb</b>를 고릅니다.</li>
+  <li>설치 화면에서 <b>설치(Install)</b>를 누르고, 인증키 칸에 1단계에서 복사한 키를 붙여넣고 <b>저장(Save)</b>을 누릅니다.</li>
+  <li>“이 설정을 저장할까요?(Save these settings for the extension…?)”라는 작은 창이 한 번 더 뜹니다. 여기서도 마우스로 <b>저장(Save)</b>을 누릅니다. <b>취소(Cancel)를 누르면 키가 저장되지 않습니다.</b> 키가 가려져 보이는 것은 정상입니다.</li>
+  <li>확장 프로그램 목록에 ‘한국관광공사 관광정보’가 보이고 켜져 있으면 끝입니다.</li>
+</ol>
+<h3>파일을 골랐는데 창이 그냥 닫히면</h3>
+<p>일부 Windows용 Claude 앱에서 보고된 문제입니다. 이때는 함께 들어 있는 폴더로 설치합니다.</p>
+<ol>
+  <li>위와 같은 고급 설정 화면에서 <b>압축 해제된 확장 프로그램 설치(Install Unpacked Extension…)</b>를 누릅니다.</li>
+  <li>압축을 푼 폴더 안의 <b>예비 설치 폴더</b>를 고릅니다. 폴더 안으로 들어가지 말고 폴더 자체를 고르면 됩니다.</li>
+  <li>인증키를 묻지 않으면, 확장 프로그램 목록에서 ‘한국관광공사 관광정보’의 설정을 열어 키를 붙여넣고 저장한 뒤 켭니다.</li>
+</ol>
+<p>두 방법 중 하나만 쓰면 됩니다. 목록에 같은 이름이 두 개 보이면 하나를 제거하세요.</p>
+
+<h2>3단계. 물어보기</h2>
+<p>새 대화를 열고 이렇게 물어보세요. 처음에는 도구를 써도 되는지 묻는 창이 뜨는데, 허용하면 됩니다.</p>
+<ul>
+  <li>청산도 관광지 찾아줘</li>
+  <li>완도군 11월 방문자수를 내국인과 외국인으로 나눠서 보여줘</li>
+  <li>4월에 서울에서 하는 축제 알려줘</li>
+  <li>불국사에 간 사람들이 다음에 많이 가는 곳은?</li>
+</ul>
+
+<h2>잘 안 될 때</h2>
+<table>
+  <tr><th>증상</th><th>해결</th></tr>
+  <tr><td>“요청을 거절했습니다”라고 나옴</td><td>그 기능의 활용신청이 빠진 경우가 가장 많습니다. 답변에 나온 주소에서 신청하세요. 방금 신청했다면 조금 기다렸다가 다시 해 보세요. 모든 기능이 거절되면 인증키를 다시 복사해 넣으세요.</td></tr>
+  <tr><td>“변경 사항을 저장할 수 없습니다” 또는 “필수 필드가 저장될 때까지 시작되지 않습니다”라고 나옴</td><td>저장을 누른 뒤 뜨는 확인 창에서 <b>저장(Save)</b>을 눌러야 합니다. 창이 보이지 않으면 Claude 창 뒤에 가려져 있는지 확인하세요.</td></tr>
+  <tr><td>인증키를 바꾸고 싶음</td><td>Claude 앱의 확장 프로그램 설정에서 ‘한국관광공사 관광정보’를 열어 새 키를 넣습니다.</td></tr>
+  <tr><td>“조회 횟수를 넘었습니다”라고 나옴</td><td>API마다 하루 1,000건까지입니다. 다음 날 다시 쓸 수 있습니다.</td></tr>
+  <tr><td>“연결하지 못했습니다”라고 나옴</td><td>회사 방화벽이 apis.data.go.kr을 막고 있는지 전산 담당자에게 확인하세요.</td></tr>
+  <tr><td>최근 방문자수가 없음</td><td>방문자 자료는 몇 주 늦게 올라옵니다. 지난달이나 그 이전으로 물어보세요.</td></tr>
+  <tr><td>Claude가 관광 도구를 쓰지 않음</td><td>확장 프로그램이 켜져 있는지 보고, Claude 앱을 완전히 종료했다가 다시 여세요.</td></tr>
+</table>
+
+<p style="margin-top:44px;color:#555;font-size:14px">원작: <a href="https://github.com/AngryCatKR96/korean-tourism-mcp-server">AngryCatKR96/korean-tourism-mcp-server</a>. 자료 출처: 한국관광공사, 공공데이터포털.</p>
+</body>
+</html>
