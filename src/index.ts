@@ -25,12 +25,13 @@ import { registerGetRegionCodes } from './tools/get-region-codes.js';
 const server = new McpServer(
   {
     name: 'korean-tourism',
-    version: '1.1.0',
+    version: '1.2.0',
   },
   {
     instructions:
       '한국관광공사 OpenAPI를 통해 국내 관광정보를 조회하는 MCP 서버입니다. ' +
       '지역은 모든 도구에서 같은 법정동 코드로 지정합니다. 시군구코드를 모르면 get_region_codes로 먼저 찾으세요. ' +
+      '결과에 noData가 있으면 "자료 없음"이라고 답하세요. 값이 빈칸인 항목은 "정보 없음"입니다. 어느 쪽도 추측으로 채우지 마세요. ' +
       '18개 도구를 제공합니다: ' +
       '(1) 관광지 검색 - 지역/위치/키워드로 관광지, 문화시설, 음식점, 숙박 등 검색 (9개 언어) ' +
       '(2) 상세정보 - 특정 관광지의 기본정보, 소개, 편의시설, 이미지 조회 ' +
