@@ -1,10 +1,8 @@
 node_modules/
-dist/
+build/
+release/
 .env
+.env.*
+!.env.example
 .mcp.json
 .claude/
-.pydeps/
-
-# 가이드 문서 / 원본 데이터
-한국관광공사_OpenAPI_상세기능_가이드*
-한국관광공사_개방데이터_관광지_시군구_코드_정보*
