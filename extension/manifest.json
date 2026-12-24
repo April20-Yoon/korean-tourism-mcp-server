@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "korean-tourism",
   "display_name": "한국관광공사 관광정보",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "한국관광공사 공공데이터로 관광지, 축제, 숙박, 방문자 통계 등을 조회합니다.",
   "long_description": "한국관광공사 OpenAPI(data.go.kr)를 Claude에서 바로 조회하는 사내용 확장 프로그램입니다. 각자 data.go.kr에서 받은 인증키가 필요합니다. 검색 조건은 data.go.kr로 전송됩니다.\n\n원작: https://github.com/AngryCatKR96/korean-tourism-mcp-server",
   "author": {
