@@ -69,7 +69,10 @@ export function registerGetAnalytics(server: McpServer, client: TourismApiClient
         }
 
         const result = await client.request(route.service, route.endpoint, apiParams);
-        return toolResult(result);
+        return toolResult(
+          result,
+          '한국관광공사가 이 지역과 기준 연월의 관광수요 분석 자료를 제공하지 않습니다.',
+        );
       } catch (e) {
         return toolError((e as Error).message);
       }

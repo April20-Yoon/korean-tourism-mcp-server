@@ -44,7 +44,10 @@ export function registerSearchCamping(server: McpServer, client: TourismApiClien
         }
 
         const result = await client.request(SERVICES.CAMPING, endpointMap[params.searchType], toParams(apiParams));
-        return toolResult(result);
+        return toolResult(
+          result,
+          '이 조건으로 고캠핑에 등록된 캠핑장이 없습니다.',
+        );
       } catch (e) {
         return toolError((e as Error).message);
       }

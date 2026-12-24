@@ -15,11 +15,12 @@ export function registerGetRegionCodes(server: McpServer, client: TourismApiClie
         const result = await client.request('KorService2', 'ldongCode2', toParams({
           lDongRegnCd: params.areaCode, numOfRows: 100, pageNo: 1,
         }));
-        const items = (result.items as Array<{ code: string; name: string }>).map((r) => ({
+        // 없는 시도코드를 주면 이름이 빈 줄이 하나 온다.
+        const items = (result.items as Array<{ code: string; name: string }>).filter((r) => r.name).map((r) => ({
           name: r.name,
           code: `${params.areaCode}${r.code}`,
         }));
-        return toolResult({ items });
+        return toolResult({ items }, '이 시도코드에 해당하는 시군구가 없습니다. 시도코드를 확인하세요.');
       } catch (e) {
         return toolError((e as Error).message);
       }

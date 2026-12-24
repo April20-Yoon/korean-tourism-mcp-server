@@ -26,7 +26,10 @@ export function registerSearchAccommodation(server: McpServer, client: TourismAp
           pageNo: params.pageNo,
           arrange: params.arrange,
         }));
-        return toolResult(result);
+        return toolResult(
+          result,
+          '이 조건으로 한국관광공사에 등록된 숙박시설이 없습니다. 등록되지 않은 숙소가 있을 수 있습니다.',
+        );
       } catch (e) {
         return toolError((e as Error).message);
       }

@@ -99,6 +99,9 @@ export function registerGetVisitorStats(server: McpServer, client: TourismApiCli
           daysWithData: dates.length,
           firstDate: dates[0],
           lastDate: dates[dates.length - 1],
+          ...(dates.length < days && {
+            missingNote: `요청한 ${days}일 중 ${days - dates.length}일은 자료가 없습니다. 합계에 빠져 있으니 사용자에게 알리고, 0명으로 해석하지 마세요.`,
+          }),
           totalsNote: '일별 방문자수를 더한 값입니다. 같은 사람이 여러 날 중복 집계될 수 있습니다.',
           totals,
           items: rows.map((r) => ({

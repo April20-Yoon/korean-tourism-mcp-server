@@ -24,7 +24,10 @@ export function registerPredictCongestion(server: McpServer, client: TourismApiC
           numOfRows: params.numOfRows,
           pageNo: params.pageNo,
         }));
-        return toolResult(result);
+        return toolResult(
+          result,
+          '한국관광공사가 이 지역의 혼잡도 예측을 제공하지 않습니다. 예측은 일부 지역만 있습니다. 붐비지 않는다는 뜻이 아닙니다.',
+        );
       } catch (e) {
         return toolError((e as Error).message);
       }

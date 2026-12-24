@@ -30,7 +30,10 @@ export function registerSearchFestivals(server: McpServer, client: TourismApiCli
           pageNo: params.pageNo,
           arrange: params.arrange,
         }));
-        return toolResult(result);
+        return toolResult(
+          result,
+          '이 기간과 지역으로 한국관광공사에 등록된 축제나 행사가 없습니다. 아직 일정이 등록되지 않았을 수 있습니다.',
+        );
       } catch (e) {
         return toolError((e as Error).message);
       }

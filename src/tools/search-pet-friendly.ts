@@ -42,7 +42,10 @@ export function registerSearchPetFriendly(server: McpServer, client: TourismApiC
           ...(params.searchType === 'keyword' ? { keyword: params.keyword } : {}),
           ...(params.searchType === 'pet_detail' ? { contentId: params.contentId } : {}),
         }));
-        return toolResult(result);
+        return toolResult(
+          result,
+          '이 조건으로 등록된 반려동물 동반 정보가 없습니다. 동반이 안 된다는 뜻은 아니니 시설에 확인해야 합니다.',
+        );
       } catch (e) {
         return toolError((e as Error).message);
       }

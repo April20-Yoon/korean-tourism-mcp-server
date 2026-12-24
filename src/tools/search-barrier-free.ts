@@ -42,7 +42,10 @@ export function registerSearchBarrierFree(server: McpServer, client: TourismApiC
           ...(params.searchType === 'keyword' ? { keyword: params.keyword } : {}),
           ...(params.searchType === 'accessibility_detail' ? { contentId: params.contentId } : {}),
         }));
-        return toolResult(result);
+        return toolResult(
+          result,
+          '이 조건으로 등록된 무장애 정보가 없습니다. 이용할 수 없다는 뜻은 아니니 시설에 확인해야 합니다.',
+        );
       } catch (e) {
         return toolError((e as Error).message);
       }

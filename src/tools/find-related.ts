@@ -63,7 +63,7 @@ export function registerFindRelated(server: McpServer, client: TourismApiClient)
         }
         return toolResult({
           items: [],
-          message: `자료가 없습니다 (조회한 달: ${months.join(', ')}). 지역코드가 맞는지, 관광지명이 정확한지 확인하세요.`,
+          message: `이 지역과 관광지의 연관·중심 관광지 자료가 없습니다 (조회한 달: ${months.join(', ')}). 지역코드가 맞는지, 관광지명이 정확한지 확인하세요.`,
         });
       } catch (e) {
         return toolError((e as Error).message);
