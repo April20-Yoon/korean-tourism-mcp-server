@@ -79,6 +79,7 @@ try {
     ['get_audio_guide', { contentType: 'story', searchType: 'keyword', keyword: '경복궁' }],
     ['get_trail_courses', { type: 'course' }],
     ['search_tourism_jobs', { searchType: 'list' }],
+    ['search_tourism_jobs', { searchType: 'list', keyword: '호텔' }],
   ];
   let next = 0;
   await Promise.all(Array.from({ length: 6 }, async () => {
@@ -93,6 +94,42 @@ try {
       }
     }
   }));
+
+  // 자료가 없으면 "자료 없음"이라고 알려야 한다.
+  const none = { mapX: 131.5, mapY: 38.5, radius: 1000 }; // 동해 한가운데
+  const word = '없는이름가나다라';
+  const emptyCases = [
+    ['predict_congestion', { areaCode: '12', signguCode: '12850' }],
+    ['get_tourism_analytics', { category: 'demand', subCategory: 'service_demand', areaCode: '12', signguCode: '12850', baseYm: '202509' }],
+    ['search_attractions', { searchType: 'keyword', keyword: word }],
+    ['search_attractions', { searchType: 'location', ...none }],
+    ['get_attraction_detail', { contentId: '1', infoType: 'common' }],
+    ['search_festivals', { eventStartDate: '20990101', areaCode: '12' }],
+    ['search_accommodation', { areaCode: '99' }],
+    ['search_wellness', { searchType: 'keyword', keyword: word }],
+    ['search_medical_tourism', { searchType: 'keyword', keyword: word }],
+    ['search_pet_friendly', { searchType: 'keyword', keyword: word }],
+    ['search_barrier_free', { searchType: 'keyword', keyword: word }],
+    ['search_camping', { searchType: 'location', ...none }],
+    ['get_visitor_statistics', { level: 'local', regionName: '완도군', startYmd: '20270101', endYmd: '20270102' }],
+    ['get_visitor_statistics', { level: 'local', regionName: word, startYmd: '20261101', endYmd: '20261101' }],
+    ['find_related_attractions', { type: 'related', searchMethod: 'keyword', keyword: word, areaCode: '12', signguCode: '12850' }],
+    ['get_tourism_photos', { source: 'gallery', keyword: word }],
+    ['get_audio_guide', { contentType: 'story', searchType: 'keyword', keyword: word }],
+    ['search_tourism_jobs', { searchType: 'list', pageNo: 1, keyword: word }],
+    ['get_region_codes', { areaCode: '99' }],
+  ];
+  for (const [name, args] of emptyCases) {
+    const r = await call(client, name, args);
+    report(!r.isError && r.text.includes('"noData": true') && r.text.includes('자료 없음'), `없음 안내 ${name} ${JSON.stringify(args)}`, r.text);
+  }
+  const jobs = JSON.parse((await call(client, 'search_tourism_jobs', { searchType: 'list', numOfRows: 1 })).text);
+  const job = await call(client, 'search_tourism_jobs', { searchType: 'detail', contentId: jobs.items[0].empmnInfoNo });
+  report(!job.isError && !job.text.includes('noData'), '채용공고 상세', job.text);
+  const past = await call(client, 'search_attractions', { searchType: 'keyword', keyword: '청산도', pageNo: 50 });
+  report(!past.text.includes('noData') || !past.text.includes('"totalCount": 3'), '마지막 쪽을 넘긴 조회', past.text);
+  const all = await call(client, 'get_attraction_detail', { contentId: '126970', contentTypeId: '12' });
+  report(!all.isError && !all.text.includes('noData'), '자료가 있으면 안내 없음', all.text);
   await client.close();
 
   // 흔한 실수: 잘못된 키, 빈 값, 앞뒤 공백, Encoding 형태의 키
