@@ -1,6 +1,6 @@
 {
   "name": "korean-tourism-mcp-company",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "한국관광공사 OpenAPI MCP Server for Claude",
   "type": "module",
   "scripts": {
